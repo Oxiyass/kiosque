@@ -149,7 +149,7 @@ function renderPublication() {
   box.hidden = !saving && !isPublishing() && !failed && !hasPending();
   box.className = `publication${saving || isPublishing() ? ' busy' : failed ? ' bad' : ''}`;
   if (saving) box.replaceChildren(el('span', {}, 'Enregistrement…'));
-  else if (isPublishing()) box.replaceChildren(el('span', {}, 'Signature et mise en ligne en cours, en général deux à trois minutes. Vous pouvez fermer cette page.'));
+  else if (isPublishing()) box.replaceChildren(el('span', {}, 'Signature et mise en ligne en cours, en général une à deux minutes. Vous pouvez fermer cette page.'));
   else if (failed) {
     box.replaceChildren(
       el('span', {}, 'La dernière mise en ligne a échoué. ', el('a', { href: run.url, target: '_blank', rel: 'noopener' }, 'Voir le détail sur GitHub')),
@@ -220,7 +220,7 @@ function renderCertificate(cert) {
     advice && el('p', { cls: `notice ${advice[0]}` }, advice[1]),
     el('div', { cls: 'actions' },
       button('Changer de certificat'),
-      el('button', { cls: 'btn', disabled: isPublishing(), onclick: () => act(publish, 'Vérification lancée, comptez deux à trois minutes') }, 'Vérifier auprès d’Apple'))));
+      el('button', { cls: 'btn', disabled: isPublishing(), onclick: () => act(publish, 'Vérification lancée, comptez une à deux minutes') }, 'Vérifier auprès d’Apple'))));
 }
 
 function appStatus(app, online) {

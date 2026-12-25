@@ -9,7 +9,7 @@ Un site pour installer vos IPA sur iPhone avec **votre** certificat, et un panel
 
 1. Le dépôt doit être **public** (GitHub Pages n’est pas offert aux dépôts privés avec un compte gratuit).
 2. Dans le dépôt : **Settings › Pages › Build and deployment › Source**, choisissez **GitHub Actions**.
-3. Onglet **Actions › Publier le site › Run workflow**. La première publication prend quelques minutes.
+3. Onglet **Actions › Publier le site › Run workflow**. La première publication prend moins d’une minute.
 4. Ouvrez le panel et suivez les trois étapes affichées pour créer votre jeton d’accès GitHub.
 5. Ajoutez le certificat (`.p12`, mot de passe, `.mobileprovision`), puis l’IPA.
 
