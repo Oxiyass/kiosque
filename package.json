@@ -1,0 +1,21 @@
+{
+  "name": "kiosque-github",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Signer et installer ses IPA sur iPhone, uniquement avec GitHub",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "vendor": "node scripts/vendor.js"
+  },
+  "devDependencies": {
+    "blakejs": "1.2.1",
+    "esbuild": "0.28.2",
+    "libsodium-wrappers": "0.9.0",
+    "node-forge": "1.4.5",
+    "qrcode-generator": "2.0.4",
+    "simple-plist": "1.3.1",
+    "tweetnacl": "1.0.3"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <!-- Le jeton GitHub ne peut partir que vers api.github.com -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+  <title>Panel</title>
+  <link rel="icon" href="icon-default.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form>
+      <h1>Panel</h1>
+      <p>Pour vous reconnaître, GitHub demande un jeton d’accès. Vous le créez une seule fois.</p>
+      <ol>
+        <li><a id="create-token" target="_blank" rel="noopener">Ouvrez la page de création</a>, déjà remplie.</li>
+        <li>Dans « Repository access », choisissez « Only select repositories », puis <b id="repo-name"></b>.</li>
+        <li>Générez le jeton et collez-le ici.</li>
+      </ol>
+      <label class="field"><span>Jeton GitHub</span>
+        <input type="password" name="token" autocomplete="current-password" placeholder="github_pat_…" required></label>
+      <label class="check"><input type="checkbox" name="remember"><span>Rester connecté sur cet appareil</span></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn primary">Se connecter</button>
+    </form>
+  </main>
+
+  <div id="panel" class="panel" hidden>
+    <header>
+      <strong id="site-name"></strong>
+      <nav>
+        <a class="btn link" href="./" target="_blank">Voir le site</a>
+        <button class="btn link" id="logout">Se déconnecter</button>
+      </nav>
+    </header>
+    <div class="publication" id="publication" role="status" hidden></div>
+    <main>
+      <div id="certificate"></div>
+
+      <section>
+        <h2>Applications</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="ipa">
+          <strong>Ajouter une IPA</strong>
+          <span class="muted">Une app déjà présente est mise à jour et garde son lien.</span>
+        </label>
+        <ul class="rows" id="apps"></ul>
+      </section>
+
+      <section>
+        <h2>Réglages</h2>
+        <form class="settings" id="settings">
+          <label class="field"><span>Nom du site</span><input type="text" name="siteName" maxlength="40" required></label>
+          <button class="btn">Enregistrer</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="cert-dialog" aria-labelledby="cert-title">
+    <form>
+      <h2 id="cert-title">Nouveau certificat</h2>
+      <label class="pick"><input type="file" name="p12">
+        <span><b>Certificat</b><small>Fichier .p12</small></span><em>Choisir</em></label>
+      <label class="pick"><input type="file" name="profile">
+        <span><b>Profil</b><small>Fichier .mobileprovision</small></span><em>Choisir</em></label>
+      <label class="field"><span>Mot de passe du .p12</span>
+        <input type="password" name="password" autocomplete="off">
+        <small>Laissez vide s’il n’y en a pas. Il ne quitte pas cet appareil.</small></label>
+      <p class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn link" data-close>Annuler</button>
+        <button class="btn primary">Vérifier et activer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="app-dialog" aria-labelledby="app-title">
+    <form>
+      <h2 id="app-title"></h2>
+      <label class="field"><span>Nom affiché sur l’iPhone</span><input type="text" name="customName" maxlength="60"></label>
+      <label class="field"><span>Identifiant (bundle ID)</span>
+        <input type="text" name="customBundleId" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <small>Un identifiant différent installe l’app à côté de l’ancienne, sans la remplacer.</small></label>
+      <label class="check" id="ext-field"><input type="checkbox" name="removeExtensions">
+        <span>Retirer les extensions (widgets, partage…)<br><small class="muted">À essayer si l’installation échoue avec ce certificat.</small></span></label>
+      <p class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn link" data-close>Annuler</button>
+        <button class="btn primary">Enregistrer et re-signer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button class="btn link" value="no">Annuler</button>
+        <button class="btn danger primary" value="yes" id="confirm-yes"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
