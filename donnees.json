@@ -1,0 +1,30 @@
+{
+  "siteName": "Kiosque",
+  "apps": [
+    {
+      "id": "75c70e4d4e",
+      "name": "YouTube Music",
+      "version": "9.09.3",
+      "bundleId": "com.google.ios.youtubemusic",
+      "minOS": "16.0",
+      "hasExtensions": true,
+      "size": 101907654,
+      "parts": [
+        "0000",
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009"
+      ],
+      "customName": "",
+      "customBundleId": "com.sabb.enterprise.mobilebanking.sendagiftwidget",
+      "removeExtensions": false,
+      "rev": "mybuacr8"
+    }
+  ]
+}
